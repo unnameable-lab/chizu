@@ -8,6 +8,7 @@ https://unnameable-lab.github.io/chizu/
 
 1. [色地名の地図シリーズ](https://unnameable-lab.github.io/iro-chimei/)（リポジトリ：[iro-chimei](https://github.com/unnameable-lab/iro-chimei)）
 2. [日本の水力発電所マップ](https://unnameable-lab.github.io/suiryoku/)
+3. 日本の全発電所マップ（準備中）
 
 ---
 Unnameable Lab
