@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地図の澱</title>
+<meta name="description" content="地図の澱（おり）。地図の底にたまった土地の記憶を、データで掬いあげる物知りページ。色地名の地図シリーズ、日本の水力発電所マップなど。Unnameable Lab。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かな物知り帳。地層を一枚ずつめくるように読む
+   IDEA: 澱＝水の底に沈んでたまった層。各地図は一枚の地層
+   PICTURE: 斜めに堆積した地層の断面。粒（データの点）が層に沈んでいる
+   COLOUR and TYPE: 泥と水の色。題字は Zen Old Mincho、本文は Zen Kaku Gothic New
+   LAYOUT: 題字と地層の断面 → 地図の一覧（層ごとのカード） → 出典 */
+:root{color-scheme:light dark;--bg:light-dark(#f1ede4,#14171a);--ink:light-dark(#22201b,#ebe6dc);--mute:light-dark(#6b665c,#9d978b);--line:light-dark(#d8d1c2,#2c2f33);--card:light-dark(#fbf9f4,#1b1f23);--acc:#7a5a35}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(32px,6vw,80px) max(5vw,16px) clamp(24px,4vw,48px);max-width:1240px;margin:0 auto}
+.hero h1{font-family:"Zen Old Mincho",serif;font-size:clamp(44px,7vw,84px);line-height:1.05;margin:0;letter-spacing:.04em}
+.hero h1 rt{font-size:.22em;letter-spacing:.1em;color:var(--mute)}
+.hero p{margin:18px 0 0;color:var(--mute);max-width:30em;font-size:17px}
+.strata{width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero">
+<div>
+<h1><ruby>地図<rt>ちず</rt></ruby>の<ruby>澱<rt>おり</rt></ruby></h1>
+<p>水が引いたあとの底には、運ばれてきたものが澱となって残ります。地名、土、川、発電所。地図の底にたまったものを、データで一層ずつ掬いあげて確かめる物知りページです。</p>
+</div>
+<svg class="strata" viewBox="0 0 400 300" role="img" aria-label="斜めに積もった地層の断面と、層に沈んだ色の粒">
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc3cf"/><stop offset="1" stop-color="#5f8fa3"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#w)"/>
+<path d="M0 92 C90 80 180 104 270 92 S370 84 400 88 V300 H0Z" fill="#c9b48e"/>
+<path d="M0 128 C100 118 200 140 300 126 S380 120 400 124 V300 H0Z" fill="#a88a5f"/>
+<path d="M0 166 C110 154 210 178 310 164 S385 158 400 160 V300 H0Z" fill="#3e342b"/>
+<path d="M0 200 C120 190 220 212 320 198 S390 194 400 196 V300 H0Z" fill="#b45a35"/>
+<path d="M0 236 C120 226 230 248 330 234 S392 230 400 232 V300 H0Z" fill="#8c8a84"/>
+<path d="M0 268 C130 258 240 280 340 266 S395 264 400 266 V300 H0Z" fill="#5d4b3a"/>
+<g stroke="rgba(0,0,0,.35)" stroke-width=".8">
+<circle cx="62" cy="108" r="5" fill="#f6f3ec"/><circle cx="148" cy="112" r="4" fill="#d9a51c"/><circle cx="236" cy="100" r="3.5" fill="#2463c4"/><circle cx="330" cy="106" r="4.5" fill="#d7262e"/>
+<circle cx="96" cy="146" r="4" fill="#141414"/><circle cx="210" cy="152" r="5" fill="#2f9a44"/><circle cx="292" cy="140" r="3.5" fill="#b9bec5"/>
+<circle cx="40" cy="182" r="3.5" fill="#f2d400"/><circle cx="170" cy="186" r="4.5" fill="#f6f3ec"/><circle cx="356" cy="176" r="4" fill="#d9a51c"/>
+<circle cx="120" cy="218" r="5" fill="#3fb6e6"/><circle cx="262" cy="222" r="6.5" fill="#3fb6e6"/><circle cx="372" cy="212" r="3.5" fill="#ff6a3d"/>
+<circle cx="76" cy="252" r="4" fill="#3fae5a" fill-opacity="0" stroke="#3fae5a" stroke-width="2"/><circle cx="196" cy="256" r="5" fill="#3fae5a" fill-opacity="0" stroke="#3fae5a" stroke-width="2"/>
+</g>
+<path d="M0 70 C80 64 160 76 240 70 S360 62 400 66" fill="none" stroke="#e8f2f5" stroke-width="1.5" opacity=".8"/>
+</svg>
+</section>
+
+<style>
+.list{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) clamp(32px,5vw,64px)}
+.list h2{font-size:14px;color:var(--mute);font-weight:400;margin:0 0 12px;border-top:1px solid var(--line);padding-top:16px}
+.layer{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:18px;align-items:center;padding:22px 20px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:transform .15s}
+a.layer:hover{transform:translateY(-2px)}
+.layer .no{font-family:"Zen Old Mincho",serif;font-size:34px;color:var(--acc);line-height:1}
+.layer h3{font-size:22px;margin:0;line-height:1.3}
+.layer p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.layer .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.layer .tags span{font-size:12px;border:1px solid var(--line);border-radius:12px;padding:1px 9px;color:var(--mute)}
+.layer .go{font-size:14px;color:var(--mute);white-space:nowrap}
+.soon{opacity:.62}
+@media(max-width:600px){.layer{grid-template-columns:48px minmax(0,1fr)}.layer .go{grid-column:2}.layer .no{font-size:26px}}
+</style>
+<section class="list">
+<h2>地層の一覧</h2>
+<a class="layer" href="https://unnameable-lab.github.io/iro-chimei/">
+<div class="no">壱</div>
+<div><h3>色地名の地図シリーズ</h3><p>赤坂、白金、黒川、銀山。色の字を含む5,182の地名は、何を言い当てているのか。地価・土・方位・鉱山・水の5枚の地図で答え合わせします。</p>
+<div class="tags"><span>地名</span><span>地価</span><span>土壌</span><span>地質</span><span>川と海</span><span>地図5枚</span></div></div>
+<div class="go">開く →</div>
+</a>
+<div class="layer soon" id="suiryoku">
+<div class="no">弐</div>
+<div><h3>日本の水力発電所マップ</h3><p>既設の水力発電所と、まだ開発されていない水の力。発電所の出力、水圧鉄管の長さ、未開発の地点を一枚の地図に重ねます。</p>
+<div class="tags"><span>水力</span><span>発電所</span><span>包蔵水力</span></div></div>
+<div class="go">準備中</div>
+</div>
+</section>
+
+<style>
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--mute);line-height:1.8}
+</style>
+<footer>
+<p>Unnameable Lab ／ 各地図の出典と方法は、それぞれのページと GitHub（<a href="https://github.com/unnameable-lab">unnameable-lab</a>）に置いています。</p>
+</footer>
+</body>
+</html>
